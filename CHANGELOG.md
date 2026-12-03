@@ -3,6 +3,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 2026-12-03
+### Added
+- Reflected-XSS/RXSS-FalsePositives-GET/Case08: encoded (angle brackets and quotes) input reflection into the href property of an HTML link tag.
+
 ## 2026-05-11
 ### Changed
 - Updated to use Tomcat 9.0.117.
