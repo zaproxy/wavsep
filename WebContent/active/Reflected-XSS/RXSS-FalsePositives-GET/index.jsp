@@ -120,5 +120,19 @@
   Single Quote Example: ' onClick='alert(document.cookie) <br>
   <br>
   
+  <B><a href="Case08-QuotesAndAngleBracketsEncodingInLinkHrefProperty.jsp?userinput=abcd">Case08-QuotesAndAngleBracketsEncodingInLinkHrefProperty.jsp</a></B><br>
+  Case 8 - False Positive RXSS - encoded (angle brackets and quotes) input reflection into the href property of an HTML link tag.<br>
+  <U>Barriers:</U><br>
+  Angle Brackets Encoding, Double Quote Encoding, Single Quote Encoding<br>
+  <U>False Leads:</U><br>
+  User-Affected Output is embedded directly into the href property of a link tag, <br>
+  after undergoing a partial encoding process (for angle brackets and quotes). <br>
+  <U>False Detection Potential:</U><br>
+  Scanners that report the injection of a javascript: scheme into any URL property, <br>
+  without verifying that the tag actually evaluates it. <br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  javascript:alert(document.cookie) <br>
+  <br>
+  
 </body>
 </html>
