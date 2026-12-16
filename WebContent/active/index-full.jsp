@@ -14,6 +14,7 @@
 <a href="SQL-Injection/SInjection-Detection-Evaluation-GET-200Error/index.jsp">Evaluation of SQL Injection Detection Accuracy - GET - Errornous 200 Responses</a><br><br>
 <a href="SQL-Injection/SInjection-Detection-Evaluation-GET-200Valid/index.jsp">Evaluation of SQL Injection Detection Accuracy - GET - 200 Responses With Differentiation</a><br><br>
 <a href="SQL-Injection/SInjection-Detection-Evaluation-GET-200Identical/index.jsp">Evaluation of SQL Injection Detection Accuracy - GET - Identical 200 Responses</a><br><br>
+<a href="SQL-Injection/SInjection-Detection-Evaluation-GET-302Redirect/index.jsp">Evaluation of SQL Injection Detection Accuracy - GET - 302 Redirects With Empty Bodies</a><br><br>
 
 <a href="SQL-Injection/SInjection-Detection-Evaluation-POST-500Error/index.jsp">Evaluation of SQL Injection Detection Accuracy - POST - Errornous 500 Responses</a><br><br>
 <a href="SQL-Injection/SInjection-Detection-Evaluation-POST-200Error/index.jsp">Evaluation of SQL Injection Detection Accuracy - POST - Errornous 200 Responses</a><br><br>

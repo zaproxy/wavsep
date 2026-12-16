@@ -156,5 +156,105 @@
   Any input <br>
   <br>
   
+  <B><a href="Case11-FalsePositiveInjectionInView-NoSQL-DynamicCounterContent.jsp">Case11-FalsePositiveInjectionInView-NoSQL-DynamicCounterContent.jsp</a></B><br>
+  False Positive Injection in a view page (no database) whose content changes every 3 requests, regardless of the input.<br>
+  <U>Barriers:</U><br>
+  No database access<br>
+  Lenient integer parsing (leading digits)<br>
+  <U>False Leads:</U><br>
+  A shared counter shown on the page changes every few requests (similar to hit counters or random tokens).<br>
+  <U>False Detection Potential:</U><br>
+  Scanners that compare a single pair of responses (eg AND 1=1 vs AND 1=2) without re-checking that the page is stable might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Boolean Example: 1 AND 1=2 -- <br>
+  <br>
+
+  <B><a href="Case12-FalsePositiveInjectionInView-NoSQL-IntCast301EmptyBodyOr404.jsp">Case12-FalsePositiveInjectionInView-NoSQL-IntCast301EmptyBodyOr404.jsp</a></B><br>
+  False Positive Injection in a view page (no database) that casts the input to an integer, and responds with an empty 301 redirect for existing posts and a 404 for missing ones.<br>
+  <U>Barriers:</U><br>
+  No database access<br>
+  Lenient integer parsing (leading digits)<br>
+  <U>False Leads:</U><br>
+  4/2 is treated as post 4 (exists, 301) and 8/2 as post 8 (missing, 404).<br>
+  <U>False Detection Potential:</U><br>
+  Scanners that use arithmetic expressions (eg 4/2 vs 8/2) and ignore the status code and integer casting might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Expression Example: 4/2 then 8/2<br>
+  <br>
+
+  <B><a href="Case13-FalsePositiveInjectionInView-NoSQL-Intermittent429RateLimit.jsp">Case13-FalsePositiveInjectionInView-NoSQL-Intermittent429RateLimit.jsp</a></B><br>
+  False Positive Injection in a view page (no database) that responds to every 4th request with 429 Too Many Requests, regardless of the input.<br>
+  <U>Barriers:</U><br>
+  No database access<br>
+  Lenient integer parsing (leading digits)<br>
+  <U>False Leads:</U><br>
+  Intermittent 429 responses from a rate limiter.<br>
+  <U>False Detection Potential:</U><br>
+  Scanners that treat any differing response (including rate limiting or other transient errors) as a boolean result might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Any input<br>
+  <br>
+
+  <B><a href="Case14-FalsePositiveInjectionInSearch-PsAndWaf-403OnOrKeyword.jsp">Case14-FalsePositiveInjectionInSearch-PsAndWaf-403OnOrKeyword.jsp</a></B><br>
+  False Positive Injection in a search page that uses prepared statements, behind a WAF rule that blocks values containing the OR keyword with a 403.<br>
+  <U>Barriers:</U><br>
+  Prepared Statements<br>
+  WAF rule blocking the OR keyword<br>
+  <U>False Leads:</U><br>
+  AND based payloads return the normal response, OR based payloads are blocked with a 403.<br>
+  <U>False Detection Potential:</U><br>
+  Scanners that treat a WAF block page as the result of an OR condition might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Boolean Example: textvalue OR 1=1 -- <br>
+  <br>
+
+  <B><a href="Case15-FalsePositiveInjectionInSearch-PsLike-WildcardHonoured.jsp">Case15-FalsePositiveInjectionInSearch-PsLike-WildcardHonoured.jsp</a></B><br>
+  False Positive Injection in a search page that uses a prepared statement with LIKE, in which the SQL wildcards % and _ are not escaped.<br>
+  <U>Barriers:</U><br>
+  Prepared Statements<br>
+  <U>False Leads:</U><br>
+  The % wildcard in the input matches any text, so Remember% returns results and RememberXYZABCDEFGHIJ does not.<br>
+  <U>False Detection Potential:</U><br>
+  Scanners that use LIKE wildcards to detect injection might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  LIKE Example: Remember% vs RememberXYZABCDEFGHIJ<br>
+  <br>
+
+  <B><a href="Case16-FalsePositiveInjectionInSearch-NoSQL-FilterExpressionLanguage.jsp">Case16-FalsePositiveInjectionInSearch-NoSQL-FilterExpressionLanguage.jsp</a></B><br>
+  False Positive Injection in a search page (no database) that supports a query language with AND, OR, literal comparisons (eg 1=1) and -- comments, similar to Solr / Lucene.<br>
+  <U>Barriers:</U><br>
+  No database access<br>
+  <U>False Leads:</U><br>
+  widget AND 1=1 returns the same results as widget, and widget AND 1=2 returns no results.<br>
+  <U>False Detection Potential:</U><br>
+  Scanners that cannot tell SQL apart from other boolean query languages might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Boolean Example: widget AND 1=2 -- <br>
+  <br>
+
+  <B><a href="Case17-FalsePositiveInjectionInView-NoSQL-RandomResponseDelay.jsp">Case17-FalsePositiveInjectionInView-NoSQL-RandomResponseDelay.jsp</a></B><br>
+  False Positive Injection in a view page (no database) that delays every response by a random amount of up to 4 seconds.<br>
+  <U>Barriers:</U><br>
+  No database access<br>
+  <U>False Leads:</U><br>
+  Random response times, unrelated to the input.<br>
+  <U>False Detection Potential:</U><br>
+  Time based scanners that do not check that the delay correlates with the requested amount might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Time Delay Example: 1 / sleep(5) <br>
+  <br>
+
+  <B><a href="Case18-FalsePositiveInjectionInView-NoSQL-FixedDelayOnSqlKeywords.jsp">Case18-FalsePositiveInjectionInView-NoSQL-FixedDelayOnSqlKeywords.jsp</a></B><br>
+  False Positive Injection in a view page (no database) that delays responses by a fixed 3 seconds when the input contains SQL delay keywords, as some WAFs and inspection layers do.<br>
+  <U>Barriers:</U><br>
+  No database access<br>
+  <U>False Leads:</U><br>
+  Any input containing sleep, waitfor, delay, benchmark or randomblob is slower, by the same amount whatever delay it asks for.<br>
+  <U>False Detection Potential:</U><br>
+  Time based scanners that only check for a delay, rather than one that scales with the requested amount, might detect this case as vulnerable.<br>
+  <U>Sample False Positive Detection Triggers:</U><br>
+  Time Delay Example: 1 / sleep(5) <br>
+  <br>
+
 </body>
 </html>
