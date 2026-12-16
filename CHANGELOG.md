@@ -3,6 +3,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## Unreleased
+### Added
+- SQL Injection false positive test cases 11 to 18, based on common scanner false positives: dynamic page content, an integer cast with 301 / 404 responses, intermittent 429 responses, a WAF that blocks the OR keyword, a parameterised LIKE search, a non-SQL boolean filter language, random response times and a fixed delay on SQL keywords.
+- SQL Injection test cases that respond with empty 302 redirects, where only the Location header differs (GET-302Redirect).
+
 ## 2026-05-11
 ### Changed
 - Updated to use Tomcat 9.0.117.
